@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2b33">
+<meta name="description" content="Ramazan'dan önceki 99 günde her güne bir Esmâü'l-Hüsnâ zikri">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="99 Esmâ">
+<title>99 Gün Esmâü'l-Hüsnâ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, devotional; few hues, air.
+   IDEA: a tesbih — 33 beads around the name of the day.
+   PICTURE: the bead ring counter itself, large, at the top.
+   COLOUR and TYPE: tile turquoise + gold beads on white / deep night; Amiri for Arabic, Figtree for Turkish.
+   LAYOUT: title, today card with ring, then 99-day grid. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0b1413);--card:light-dark(#ffffff,#14201f);--ink:light-dark(#18302e,#e6efec);--soft:light-dark(#5d716e,#9bb0ac);--line:light-dark(#dfe7e4,#25363a);--tq:light-dark(#0e6b66,#3fb7ad);--tq2:light-dark(#e3f1ef,#163230);--gold:light-dark(#b8862b,#e0b356);--kaza:light-dark(#b4533a,#e08a70)}
+:root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%230e6b66' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l12 12M88 0L76 12M0 88l12-12M88 88L76 76'/%3E%3C/g%3E%3C/svg%3E");--patH:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffe3a3' stroke-opacity='.12' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l12 12M88 0L76 12M0 88l12-12M88 88L76 76'/%3E%3C/g%3E%3C/svg%3E")}@media(prefers-color-scheme:dark){:root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%233fb7ad' stroke-opacity='.10' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l12 12M88 0L76 12M0 88l12-12M88 88L76 76'/%3E%3C/g%3E%3C/svg%3E")}}
+:root[data-theme=light]{color-scheme:light;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%230e6b66' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l12 12M88 0L76 12M0 88l12-12M88 88L76 76'/%3E%3C/g%3E%3C/svg%3E")}:root[data-theme=dark]{color-scheme:dark;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%233fb7ad' stroke-opacity='.10' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate%2845 44 44%29'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l12 12M88 0L76 12M0 88l12-12M88 88L76 76'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pat) center top/88px 88px,var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1100px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ar{font-family:Amiri,'Noto Naskh Arabic',serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff6e0;background:radial-gradient(90% 120% at 85% -10%,#1d5b57 0%,rgba(29,91,87,0) 60%),linear-gradient(165deg,#0d3d3e 0%,#0a2b33 55%,#06191f 100%);padding-bottom:56px}
+.hero::after{content:"";position:absolute;inset:0;background:var(--patH);opacity:.5;pointer-events:none}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky .lamp{fill:#ffd98a;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.4}}
+.hero>*{position:relative;z-index:1}
+.hero>.sky{position:absolute;z-index:0;height:170px}
+.hero .top{padding-top:clamp(64px,9vw,96px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:8px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700;color:#ffe3a3;text-shadow:0 0 22px rgba(255,200,110,.35)}
+.sub{color:#cfe3dc;margin:6px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.st{background:rgba(255,255,255,.08);border:1px solid rgba(255,227,163,.22);backdrop-filter:blur(4px);border-radius:16px;padding:8px 14px;min-width:96px}
+.st b{display:block;font-size:24px;line-height:1.1;color:#ffe3a3}
+.st span{font-size:13px;color:#cfe3dc}
+.st.k b{color:#ffb39c}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.st{min-width:0;padding:8px 10px}.st b{font-size:21px}.st span{font-size:12px}}
+</style>
+<div class="hero">
+<svg class="sky" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M700 4a28 28 0 1 0 22 44 24 24 0 1 1-22-44z" fill="#ffe3a3" opacity=".9"/><path d="M-10 18 Q500 120 1010 18" fill="none" stroke="rgba(255,227,163,.25)"/><g id="skyL"></g></svg>
+<style>
+.thm{position:absolute;top:12px;left:max(5vw,16px);z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(6,25,31,.55);border:1px solid rgba(255,227,163,.25);backdrop-filter:blur(6px)}
+.thm button{min-height:34px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#cfe3dc;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.thm button svg{width:15px;height:15px}
+.thm button[aria-pressed=true]{background:#ffd98a;color:#0a2b33}
+@media(max-width:420px){.thm button span{display:none}}
+</style>
+<div class="thm" role="group" aria-label="Görünüm">
+  <button data-t="auto" aria-pressed="true" aria-label="Otomatik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Otomatik</span></button>
+  <button data-t="light" aria-pressed="false" aria-label="Aydınlık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Aydınlık</span></button>
+  <button data-t="dark" aria-pressed="false" aria-label="Karanlık"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Karanlık</span></button>
+</div>
+<header class="band top">
+  <div>
+    <h1>99 Gün, 99 İsim</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="sDone">0/99</b><span>tamamlanan</span></div>
+    <div class="st k"><b id="sKaza">0</b><span>kaza bekleyen</span></div>
+    <div class="st"><b id="sLeft">–</b><span>Ramazan'a gün</span></div>
+  </div>
+</header>
+
+<style>
+.seas{padding-top:4px;padding-bottom:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,227,163,.3);background:rgba(255,255,255,.06);font-size:14px;font-weight:600;color:#cfe3dc}
+.chip.on{background:#ffd98a;border-color:#ffd98a;color:#0a2b33}
+.chip.now:not(.on){border-color:#ffd98a;color:#ffe3a3}
+.banner{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff6e0;font-size:15px;display:none}
+.banner.show{display:block}
+</style>
+<nav class="band seas" aria-label="Dönemler">
+  <div class="chips" id="chips"></div>
+  <p class="banner" id="banner"></p>
+</nav>
+</div>
+
+<style>
+.main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,36px);box-shadow:0 24px 60px -28px rgba(6,40,44,.55);overflow:hidden}
+.main::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--tq),var(--gold),var(--tq))}
+.mainWrap{margin-top:-44px;position:relative;z-index:2}
+@media(max-width:760px){.main{grid-template-columns:1fr}}
+.ring{width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;display:block;border:0;background:none;padding:0;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.ring svg{width:100%;height:100%;display:block}
+.ring:disabled{cursor:default}
+.ring:active:not(:disabled) svg{transform:scale(.985)}
+.bead{fill:var(--tq2);stroke:var(--line);stroke-width:1;transition:fill .2s,filter .2s}
+.bead.on{fill:url(#gb);stroke:none;filter:drop-shadow(0 0 4px rgba(224,170,70,.7))}
+.ringBg{fill:none;stroke:var(--tq2);stroke-width:30}
+.cnt{font:700 64px Figtree,sans-serif;fill:var(--tq)}
+.cntS{font:500 15px Figtree,sans-serif;fill:var(--soft)}
+.ringAr{font:700 34px Amiri,serif;fill:var(--tq)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.btn.pri{background:var(--tq);border-color:var(--tq);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.day{font-size:14px;color:var(--soft);font-weight:600;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--tq2);color:var(--tq);font-weight:700}
+.tag.k{background:transparent;border:1px solid var(--kaza);color:var(--kaza)}
+.tag.d{background:var(--gold);color:#fff}
+.nameAr{font-size:clamp(44px,8vw,64px);line-height:1.3;color:var(--tq);margin:8px 0 0;direction:rtl;text-align:left}
+.zikr{font-size:clamp(28px,4.5vw,38px);line-height:1.1;font-weight:700;margin:4px 0 2px}
+.nm{color:var(--soft);margin:0 0 14px;font-weight:500}
+.mean{font-size:17px;margin:0 0 14px}
+.duaBox{border-inline-start:3px solid var(--gold);padding:4px 0 6px 14px}
+.duaL{display:block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:2px}
+.dua{margin:0;font-style:italic;font-size:17px}
+.nav{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.msg{margin-top:12px;font-size:14px;color:var(--soft);min-height:1.4em}
+.msg.ok{color:var(--gold);font-weight:700}
+.confirm{display:none;margin-top:10px;padding:12px;border-radius:14px;background:var(--tq2);font-size:14px}
+.confirm.open{display:block}
+.confirm .btn{min-height:38px;margin:6px 6px 0 0}
+</style>
+<section class="band mainWrap" style="padding-top:0">
+  <div class="main">
+    <div>
+      <button class="ring" id="ring" aria-label="Zikir say">
+        <svg viewBox="0 0 300 300" id="ringSvg" aria-hidden="true"></svg>
+      </button>
+      <div class="ctl">
+        <button class="btn" id="minus">−1 Geri al</button>
+        <button class="btn" id="reset">Sıfırla</button>
+      </div>
+      <div class="confirm" id="conf">Bu günün sayısı sıfırlansın mı?<br>
+        <button class="btn pri" id="confYes">Evet, sıfırla</button><button class="btn" id="confNo">Vazgeç</button>
+      </div>
+    </div>
+    <div>
+      <div class="day"><span id="dLabel"></span><span id="dTag" class="tag"></span></div>
+      <p class="nameAr ar" id="nAr" lang="ar"></p>
+      <p class="zikr" id="nZ"></p>
+      <p class="nm" id="nN"></p>
+      <p class="mean" id="nM"></p>
+      <div class="duaBox"><span class="duaL">Dua</span>
+      <p class="dua" id="nD"></p></div>
+      <div class="nav">
+        <button class="btn" id="prev" aria-label="Önceki gün">‹ Önceki</button>
+        <button class="btn" id="next" aria-label="Sonraki gün">Sonraki ›</button>
+        <button class="btn" id="goToday">Bugün</button>
+        <button class="btn pri" id="goKaza">Sıradaki kaza</button>
+        <button class="btn ram" id="goFin">Ramazan karşılaması</button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+h2{font-size:22px;margin:0 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.cell{min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .15s;padding:6px 8px;text-align:start;display:flex;flex-direction:column;gap:2px;position:relative}
+.cell .n{font-size:12px;color:var(--soft);font-weight:600}
+.cell .z{font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.cell.done{background:linear-gradient(140deg,#e2b153,#b8862b);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(184,134,43,.8)}
+.cell.done .n{color:#fff;opacity:.85}
+.cell.kaza{border-color:var(--kaza);border-style:dashed}
+.cell.kaza .n{color:var(--kaza)}
+.cell.today{border:2px solid var(--tq);box-shadow:0 0 0 3px var(--tq2)}
+.cell.fut{opacity:.55}
+.cell.sel{outline:3px solid var(--tq);outline-offset:2px}
+.cell .bar{height:3px;border-radius:2px;background:var(--line);margin-top:auto;overflow:hidden}
+.cell .bar b{display:block;height:100%;background:var(--tq)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+<section class="band" style="padding-top:0">
+  <h2>99 günün tamamı</h2>
+  <div class="legend">
+    <span><i style="background:var(--gold)"></i>Tamamlandı</span>
+    <span><i style="border:2px dashed var(--kaza)"></i>Kaza (geçmiş, eksik)</span>
+    <span><i style="border:2px solid var(--tq)"></i>Bugün</span>
+    <span><i style="background:var(--line)"></i>Gelecek</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="sync">İlerlemen bu cihazda saklanıyor. Cihaz değiştireceksen aşağıdaki yedek kodunu kullan.</p>
+  <style>
+  .bk{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+  .bk summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+  .bk p{margin:4px 0 10px;font-size:14px;color:var(--soft)}
+  .bk textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+  .bk .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  .bkMsg{font-size:14px;font-weight:600;color:var(--tq)}
+  </style>
+  <details class="bk">
+    <summary>Yedek kodu: ilerlemeni başka cihaza taşı</summary>
+    <p>Eski cihazda "Kodumu oluştur" de, kodu kopyala. Yeni cihazda kutuya yapıştırıp "Kodu yükle" de.</p>
+    <textarea id="bkTx" placeholder="Yedek kodu burada görünür ya da buraya yapıştırılır" spellcheck="false" aria-label="Yedek kodu"></textarea>
+    <div class="row">
+      <button class="btn pri" id="bkMake">Kodumu oluştur</button>
+      <button class="btn" id="bkCopy">Kopyala</button>
+      <button class="btn" id="bkLoad">Kodu yükle</button>
+    </div>
+    <div class="confirm" id="bkConf">Bu cihazdaki ilerleme, koddaki ilerlemeyle değiştirilsin mi?<br>
+      <button class="btn pri" id="bkYes">Evet, yükle</button><button class="btn" id="bkNo">Vazgeç</button>
+    </div>
+    <p class="bkMsg" id="bkMsg" aria-live="polite"></p>
+  </details>
+</section>
+
+<style>
+.fin{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#12383a 0%,#06171a 60%,#030c0e 100%);color:#fff3d6;text-align:center;overflow:auto}
+.fin.open{display:grid;animation:fadeIn .8s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fin svg{width:min(420px,90vw);height:auto;display:block;margin:0 auto}
+.lamp{fill:#ffd98a;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45}}
+.mahya{font:700 clamp(26px,6.5vw,48px)/1.15 Figtree,sans-serif;letter-spacing:.02em;margin:14px 0 6px;color:#ffe3a3;text-shadow:0 0 10px rgba(255,200,110,.8),0 0 28px rgba(255,180,80,.45);text-wrap:balance}
+.finAr{font:700 clamp(26px,6vw,40px)/1.4 Amiri,serif;color:#ffd98a;margin:0}
+.finTx{max-width:520px;margin:10px auto;color:#e9dcc0;font-size:16px}
+.beyit{font-style:italic;color:#ffe3a3;margin:12px auto;font-size:16px;line-height:1.7}
+.finBtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.fin .btn{background:transparent;border-color:rgba(255,227,163,.5);color:#ffe3a3;display:inline-flex;align-items:center;text-decoration:none}
+.fin .btn.pri{background:#ffd98a;border-color:#ffd98a;color:#06171a}
+.btn.ram{display:none}.btn.ram.show{display:inline-flex}
+</style>
+<div class="fin" id="fin" role="dialog" aria-modal="true" aria-labelledby="finT">
+  <div>
+    <svg viewBox="0 -40 420 210" aria-hidden="true">
+      <path transform="translate(0 -38)" d="M262 28a52 52 0 1 0 40 82 44 44 0 1 1-40-82z" fill="#ffe3a3"/>
+      <path d="M20 150 Q210 92 400 150" fill="none" stroke="rgba(255,227,163,.35)" stroke-width="1.5"/>
+      <g id="lamps"></g>
+    </svg>
+    <p class="finAr" lang="ar">مرحبا يا شهر رمضان</p>
+    <h2 class="mahya" id="finT">Hoş geldin yâ Şehr-i Ramazan</h2>
+    <p class="beyit">Merhabâ yâ şehr-i Ramazân<br>Hoş geldin yâ şehr-i mağfiret ve'l-gufrân</p>
+    <p class="finTx" id="finTx">99 gün, 99 isim tamam. Allah zikirlerini kabul etsin, Ramazan-ı Şerif'in mübarek olsun.</p>
+    <div class="finBtns">
+      <button class="btn pri" id="finClose">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const RAW=`Allah|Yâ Allah|الله|Her şeyin yaratıcısı, bütün güzel isimlerin sahibi olan tek ilah.|Allah'ım, kalbimi yalnız Sana bağla.
+Er-Rahmân|Yâ Rahmân|الرحمن|Dünyada bütün yaratılmışlara merhamet eden.|Rahmetin her şeyi kuşattı; beni de kuşat.
+Er-Rahîm|Yâ Rahîm|الرحيم|Ahirette müminlere özel olarak merhamet eden.|Beni ahirette rahmetine kavuştur.
+El-Melik|Yâ Melik|الملك|Mülkün ve kâinatın gerçek sahibi, hükümdarı.|Bana yalnız Sana kul olmayı nasip et.
+El-Kuddûs|Yâ Kuddûs|القدوس|Her türlü eksiklikten uzak, tertemiz olan.|Kalbimi ve dilimi temizle.
+Es-Selâm|Yâ Selâm|السلام|Kullarını esenliğe çıkaran, tehlikelerden koruyan.|Bana ve sevdiklerime huzur ve esenlik ver.
+El-Mü'min|Yâ Mü'min|المؤمن|Güven veren, kalplere iman nuru koyan.|İmanımı sağlamlaştır, korkularımı gider.
+El-Müheymin|Yâ Müheymin|المهيمن|Her şeyi gözetip koruyan.|Beni her an gözetimine al.
+El-Azîz|Yâ Azîz|العزيز|İzzet sahibi, her şeye galip gelen.|Beni Sana itaatle aziz kıl.
+El-Cebbâr|Yâ Cebbâr|الجبار|Dilediğini yaptıran, kırıkları onaran.|Kırık yanlarımı onar.
+El-Mütekebbir|Yâ Mütekebbir|المتكبر|Büyüklükte eşi benzeri olmayan.|Beni kibirden koru.
+El-Hâlık|Yâ Hâlık|الخالق|Her şeyi yoktan yaratan.|Yarattıklarına ibretle bakmayı nasip et.
+El-Bâri'|Yâ Bâri'|البارئ|Her şeyi kusursuz ve uyumlu yaratan.|Hayatıma düzen ve denge ver.
+El-Musavvir|Yâ Musavvir|المصور|Her şeye ayrı bir şekil ve suret veren.|Ahlakımı da yaratılışım gibi güzel eyle.
+El-Gaffâr|Yâ Gaffâr|الغفار|Günahları tekrar tekrar örten ve bağışlayan.|Her düştüğümde beni bağışla.
+El-Kahhâr|Yâ Kahhâr|القهار|Her şeye üstün gelen.|Nefsimin kötülüğüne karşı bana güç ver.
+El-Vehhâb|Yâ Vehhâb|الوهاب|Karşılıksız olarak bol bol veren.|Katından bana hayırlı nimetler bağışla.
+Er-Rezzâk|Yâ Rezzâk|الرزاق|Bütün canlılara rızık veren.|Rızkımı helal ve bereketli kıl.
+El-Fettâh|Yâ Fettâh|الفتاح|Kapalı kapıları açan, darlıkları gideren.|Bana hayır kapılarını aç.
+El-Alîm|Yâ Alîm|العليم|Her şeyi en ince ayrıntısıyla bilen.|Bana faydalı ilim ver.
+El-Kâbıd|Yâ Kâbıd|القابض|Dilediğine rızkı daraltan, ruhları alan.|Darlık anlarımda bana sabır ver.
+El-Bâsıt|Yâ Bâsıt|الباسط|Rızkı ve rahmeti genişleten.|Gönlümü ve rızkımı genişlet.
+El-Hâfıd|Yâ Hâfıd|الخافض|Dilediğini alçaltan.|Beni kibir yüzünden alçalmaktan koru.
+Er-Râfi'|Yâ Râfi'|الرافع|Dilediğini yükselten.|Derecemi katında yükselt.
+El-Muiz|Yâ Muiz|المعز|Dilediğini aziz ve şerefli kılan.|Beni hak ile aziz kıl.
+El-Müzil|Yâ Müzil|المذل|Dilediğini zillete düşüren.|Beni zilletten koru.
+Es-Semî'|Yâ Semî'|السميع|Her şeyi işiten.|Dualarımı işit ve kabul et.
+El-Basîr|Yâ Basîr|البصير|Her şeyi gören.|Görüldüğümü bilerek yaşamayı nasip et.
+El-Hakem|Yâ Hakem|الحكم|Hakkı batıldan ayıran, hükmeden.|Bana doğru karar vermeyi nasip et.
+El-Adl|Yâ Adl|العدل|Mutlak adalet sahibi.|Beni adaletten ayırma.
+El-Latîf|Yâ Latîf|اللطيف|En ince işleri bilen, kullarına lütufla davranan.|Bana lütfunla muamele et.
+El-Habîr|Yâ Habîr|الخبير|Her şeyin iç yüzünden haberdar olan.|Gizli hâllerimi de ıslah et.
+El-Halîm|Yâ Halîm|الحليم|Cezada acele etmeyen, yumuşak davranan.|Bana yumuşak bir huy ver.
+El-Azîm|Yâ Azîm|العظيم|Büyüklüğünün sınırı olmayan.|Kalbime azametini hissettir.
+El-Gafûr|Yâ Gafûr|الغفور|Bağışlaması çok olan.|Bütün günahlarımı bağışla.
+Eş-Şekûr|Yâ Şekûr|الشكور|Az amele çok karşılık veren.|Beni şükreden kullarından eyle.
+El-Aliyy|Yâ Aliyy|العلي|Yüceler yücesi.|Gayemi yüce eyle.
+El-Kebîr|Yâ Kebîr|الكبير|Pek büyük olan.|Dertlerimi Senin büyüklüğün yanında küçült.
+El-Hafîz|Yâ Hafîz|الحفيظ|Her şeyi koruyan ve gözeten.|Beni ve sevdiklerimi koru.
+El-Mukît|Yâ Mukît|المقيت|Her canlının azığını ve gücünü veren.|Bedenime ve ruhuma güç ver.
+El-Hasîb|Yâ Hasîb|الحسيب|Herkesin hesabını gören, kuluna yeten.|Bana Sen yet.
+El-Celîl|Yâ Celîl|الجليل|Celal ve azamet sahibi.|Kalbime huşu ver.
+El-Kerîm|Yâ Kerîm|الكريم|Cömertliği sınırsız olan.|Keremini benden esirgeme.
+Er-Rakîb|Yâ Rakîb|الرقيب|Her an gözetleyen.|Her anımda Seni hatırlat.
+El-Mucîb|Yâ Mucîb|المجيب|Dualara karşılık veren.|Dualarıma icabet et.
+El-Vâsi'|Yâ Vâsi'|الواسع|İlmi ve rahmeti her şeyi kuşatan.|Bana genişlik ver.
+El-Hakîm|Yâ Hakîm|الحكيم|Her işi hikmetli olan.|İşlerindeki hikmeti görmeyi nasip et.
+El-Vedûd|Yâ Vedûd|الودود|Kullarını seven, sevilmeye layık olan.|Bana sevgini ve sevdiklerinin sevgisini ver.
+El-Mecîd|Yâ Mecîd|المجيد|Şanı yüce, şerefi büyük olan.|Beni şerefli işlerle meşgul et.
+El-Bâis|Yâ Bâis|الباعث|Ölüleri dirilten, peygamberler gönderen.|Kalbimi diri tut.
+Eş-Şehîd|Yâ Şehîd|الشهيد|Her şeye şahit olan.|Beni Senin şahit olduğunu bilerek yaşat.
+El-Hakk|Yâ Hakk|الحق|Varlığı hiç değişmeyen, gerçeğin ta kendisi.|Bana hakkı hak olarak göster.
+El-Vekîl|Yâ Vekîl|الوكيل|Kendisine güvenilip dayanılan.|İşlerimi Sana bıraktım.
+El-Kaviyy|Yâ Kaviyy|القوي|Kuvveti sonsuz olan.|Zayıflığıma güç ver.
+El-Metîn|Yâ Metîn|المتين|Çok sağlam, sarsılmaz olan.|Beni dinde sebat ettir.
+El-Veliyy|Yâ Veliyy|الولي|Müminlerin dostu ve yardımcısı.|Bana dost ol, beni yalnız bırakma.
+El-Hamîd|Yâ Hamîd|الحميد|Her türlü övgüye layık olan.|Dilimi hamdinle süsle.
+El-Muhsî|Yâ Muhsî|المحصي|Her şeyin sayısını bilen.|Hiçbir iyiliğimi boşa çıkarma.
+El-Mübdî|Yâ Mübdî|المبدئ|Örneksiz, ilk defa yaratan.|Bana hayırlı başlangıçlar nasip et.
+El-Muîd|Yâ Muîd|المعيد|Yok ettiğini yeniden yaratan.|Bana tövbeyle yeniden başlamayı nasip et.
+El-Muhyî|Yâ Muhyî|المحيي|Can veren, dirilten.|Kalbimi imanla dirilt.
+El-Mümît|Yâ Mümît|المميت|Ölümü yaratan.|Son nefesimi imanla ver.
+El-Hayy|Yâ Hayy|الحي|Ezeli ve ebedi diri olan.|Bana diri bir kalp ver.
+El-Kayyûm|Yâ Kayyûm|القيوم|Her şeyi ayakta tutan.|Beni bir an bile nefsime bırakma.
+El-Vâcid|Yâ Vâcid|الواجد|Dilediğini dilediği an bulan, hiçbir şeye muhtaç olmayan.|Aradığım hayrı bana buldur.
+El-Mâcid|Yâ Mâcid|الماجد|Şanı ve keremi bol olan.|Bana cömert bir kalp ver.
+El-Vâhid|Yâ Vâhid|الواحد|Tek olan, eşi ve benzeri olmayan.|Kalbimi tevhid ile doldur.
+Es-Samed|Yâ Samed|الصمد|Hiçbir şeye muhtaç olmayan, herkesin Ona muhtaç olduğu.|Beni Senden başkasına muhtaç etme.
+El-Kâdir|Yâ Kâdir|القادر|Her şeye gücü yeten.|Sana zor bir şey yok; işlerimi kolaylaştır.
+El-Muktedir|Yâ Muktedir|المقتدر|Kudretini dilediği gibi kullanan.|Bana hayırda güç ver.
+El-Mukaddim|Yâ Mukaddim|المقدم|Dilediğini öne alan.|Beni hayırda öne geçir.
+El-Muahhir|Yâ Muahhir|المؤخر|Dilediğini geri bırakan.|Beni hayırdan geri bırakma.
+El-Evvel|Yâ Evvel|الأول|Başlangıcı olmayan, ilk olan.|Her işimde Seni ilk hatırlayayım.
+El-Âhir|Yâ Âhir|الآخر|Sonu olmayan.|Sonumu hayır eyle.
+Ez-Zâhir|Yâ Zâhir|الظاهر|Varlığı eserleriyle apaçık olan.|Her şeyde Senin eserini görmeyi nasip et.
+El-Bâtın|Yâ Bâtın|الباطن|Zatı akılla kavranamayan, gizli olan.|İçimi dışımdan güzel eyle.
+El-Vâlî|Yâ Vâlî|الوالي|Kâinatı yöneten.|İşlerimi güzel yönet.
+El-Müteâlî|Yâ Müteâlî|المتعالي|Her türlü eksiklikten yüce olan.|Beni bayağılıktan uzak tut.
+El-Berr|Yâ Berr|البر|İyiliği bol olan.|Beni iyilik yapanlardan eyle.
+Et-Tevvâb|Yâ Tevvâb|التواب|Tövbeleri çokça kabul eden.|Tövbemi kabul eyle.
+El-Müntakim|Yâ Müntakim|المنتقم|Zalimleri hak ettikleriyle cezalandıran.|Beni zulmetmekten ve zulme uğramaktan koru.
+El-Afüvv|Yâ Afüvv|العفو|Affı çok olan, günahları silen.|Affı seversin, beni affet.
+Er-Raûf|Yâ Raûf|الرؤوف|Çok şefkatli olan.|Bana ve sevdiklerime şefkatinle bak.
+Mâlikü'l-Mülk|Yâ Mâlike'l-Mülk|مالك الملك|Mülkün ebedi sahibi.|Elimdekinin emanet olduğunu unutturma.
+Zü'l-Celâli ve'l-İkrâm|Yâ Ze'l-Celâli ve'l-İkrâm|ذو الجلال والإكرام|Hem azamet hem ikram sahibi.|Beni ikramından mahrum etme.
+El-Muksit|Yâ Muksit|المقسط|Her işi denk ve adaletli yapan.|Beni hakkaniyetten ayırma.
+El-Câmi'|Yâ Câmi'|الجامع|Dilediğini dilediği yerde toplayan.|Beni sevdiklerimle cennette buluştur.
+El-Ganiyy|Yâ Ganiyy|الغني|Hiçbir şeye ihtiyacı olmayan, zengin.|Gönlümü zengin eyle.
+El-Muğnî|Yâ Muğnî|المغني|Dilediğini zengin eden.|Beni helalinle başkasına muhtaç etme.
+El-Mâni'|Yâ Mâni'|المانع|Dilemediği şeye engel olan.|Bana zarar verecek şeylere engel ol.
+Ed-Dârr|Yâ Dârr|الضار|Hikmeti gereği zarar veren şeyleri de yaratan.|Beni her türlü zarardan koru.
+En-Nâfi'|Yâ Nâfi'|النافع|Fayda veren şeyleri yaratan.|Beni faydalı bir kul eyle.
+En-Nûr|Yâ Nûr|النور|Âlemleri nurlandıran.|Kalbimi ve yolumu nurlandır.
+El-Hâdî|Yâ Hâdî|الهادي|Hidayet veren, doğru yolu gösteren.|Beni doğru yolda sabit kıl.
+El-Bedî'|Yâ Bedî'|البديع|Eşsiz ve benzersiz yaratan.|Bana güzel işler yapmayı nasip et.
+El-Bâkî|Yâ Bâkî|الباقي|Varlığının sonu olmayan.|Beni bâki olana yönelt.
+El-Vâris|Yâ Vâris|الوارث|Her şey yok olduktan sonra kalan, asıl sahip.|Ardımda hayırlı bir iz bırakmayı nasip et.
+Er-Reşîd|Yâ Reşîd|الرشيد|Doğru yolu gösteren, her işi yerinde olan.|İşlerimde bana doğruyu göster.
+Es-Sabûr|Yâ Sabûr|الصبور|Çok sabırlı olan.|Bana güzel bir sabır ver.`;
+const N=RAW.split('\n').map(l=>{const p=l.split('|');return{ad:p[0],z:p[1],ar:p[2],m:p[3],d:p[4]}});
+const TARGET=33, KEY='esma99-v1';
+// 1 Ramazan dates, Diyanet dini günler takvimi (hicri yıl, yıl, ay 0-11, gün)
+const SEASONS=[[1448,2027,1,8],[1449,2028,0,28],[1450,2029,0,16],[1451,2030,0,5],[1452,2030,11,26],[1453,2031,11,15],[1454,2032,11,4],[1455,2033,10,23],[1456,2034,10,12],[1457,2035,10,1]]
+  .map(([h,y,m,d])=>({h:String(h),R:new Date(y,m,d),y,m,d}));
+const $=id=>document.getElementById(id);
+const now=new Date(), today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const fmt=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+const fmtY=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const sDay=(S,i)=>new Date(S.y,S.m,S.d-100+i); // gün 1 = 1 Ramazan'dan 99 gün önce, gün 99 = 1 Ramazan'dan bir önceki gün
+const sToday=S=>Math.round((today0-sDay(S,1))/864e5)+1;
+// active season: the latest one that has started; before the first, the first
+let NOWI=0;SEASONS.forEach((S,k)=>{if(sToday(S)>=1)NOWI=k});
+let SI=NOWI, SEA=SEASONS[SI], TODAY=sToday(SEA);
+
+let st={s:{},t:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.s)st=s;else if(s&&s.c)st={s:{'1448':s.c},t:s.t||Date.now()}}catch(e){}
+const cur=()=>st.s[SEA.h]||(st.s[SEA.h]={});
+const cnt=i=>Math.min(TARGET,cur()[i]|0);
+let sel=Math.max(1,Math.min(99,TODAY));
+function setSeason(k){SI=k;SEA=SEASONS[k];TODAY=sToday(SEA);sel=Math.max(1,Math.min(99,TODAY));render()}
+
+// ring beads
+const svg=$('ringSvg');
+let beads='';
+for(let k=0;k<TARGET;k++){const a=-Math.PI/2+k*2*Math.PI/TARGET;beads+=`<circle class="bead" cx="${(150+128*Math.cos(a)).toFixed(1)}" cy="${(150+128*Math.sin(a)).toFixed(1)}" r="9"/>`}
+svg.innerHTML=`<defs><radialGradient id="gb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#e3b04f"/><stop offset="1" stop-color="#9c6b1c"/></radialGradient></defs><circle class="ringBg" cx="150" cy="150" r="128"/>`+beads+`<text class="ringAr" x="150" y="112" text-anchor="middle" id="rAr"></text><text class="cnt" x="150" y="178" text-anchor="middle" id="rC">0</text><text class="cntS" x="150" y="206" text-anchor="middle" id="rS">/ 33</text>`;
+const beadEls=[...svg.querySelectorAll('.bead')];
+
+function status(i){
+  const c=cnt(i);
+  if(c>=TARGET)return'done';
+  if(i===TODAY)return'today';
+  if(i<TODAY)return'kaza';
+  return'fut';
+}
+function firstKaza(){for(let i=1;i<=99&&i<TODAY;i++)if(cnt(i)<TARGET)return i;return 0}
+
+function renderStats(){
+  let done=0,kaza=0;
+  for(let i=1;i<=99;i++){if(cnt(i)>=TARGET)done++;else if(i<TODAY)kaza++}
+  $('sDone').textContent=done+'/99';
+  $('sKaza').textContent=kaza;
+  const left=Math.round((SEA.R-today0)/864e5);
+  $('sLeft').textContent=left>0?left:'Geçti';
+  $('goKaza').disabled=!kaza;
+  $('goFin').classList.toggle('show',done===99);
+  $('goKaza').textContent=kaza?`Sıradaki kaza (Gün ${firstKaza()})`:'Kaza yok';
+  $('sub').textContent=`Ramazan ${SEA.h}: ${fmtY(sDay(SEA,1))} → 1 Ramazan ${fmtY(SEA.R)}`;
+  $('chips').innerHTML=SEASONS.map((S,k)=>`<button class="chip${k===SI?' on':''}${k===NOWI?' now':''}" data-k="${k}">${S.R.getFullYear()} · ${S.h}</button>`).join('');
+  const b=$('banner'),nx=SEASONS[NOWI+1];
+  let t='';
+  if(SI!==NOWI)t=SI<NOWI?'Geçmiş bir dönemdesin. Eksik günlerini yine de tamamlayabilirsin.':`Bu dönem ${fmtY(sDay(SEA,1))} tarihinde başlayacak. O gün uygulama kendiliğinden bu döneme geçer.`;
+  else if(TODAY<1)t=`İlk dönem ${fmtY(sDay(SEA,1))} tarihinde başlıyor.`;
+  else if(TODAY>99)t=nx?`Bu dönem tamamlandı. Sonraki 99 gün ${fmtY(sDay(nx,1))} tarihinde başlıyor (${Math.round((sDay(nx,1)-today0)/864e5)} gün sonra).`:'Takvimdeki son dönem de tamamlandı.';
+  b.textContent=t;b.classList.toggle('show',!!t);
+}
+function renderGrid(){
+  $('grid').innerHTML=N.map((n,k)=>{const i=k+1,s=status(i),c=cnt(i);
+    return `<button class="cell ${s==='today'?'today':s}${i===TODAY&&s==='done'?' today':''}${i===sel?' sel':''}" data-i="${i}" aria-label="Gün ${i}, ${n.z}">
+      <span class="n">Gün ${i} · ${sDay(SEA,i).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</span>
+      <span class="z">${n.z.replace('Yâ ','')}</span>
+      ${s!=='done'&&c>0?`<span class="bar"><b style="width:${c/TARGET*100}%"></b></span>`:''}
+    </button>`}).join('');
+}
+function renderDay(){
+  const n=N[sel-1],c=cnt(sel),s=status(sel);
+  $('dLabel').textContent=`Gün ${sel} · ${fmt(sDay(SEA,sel))}`;
+  const tag=$('dTag');
+  tag.className='tag'+(s==='done'?' d':s==='kaza'?' k':'');
+  tag.textContent={done:'Tamamlandı',today:'Bugün',kaza:'Kaza',fut:'Henüz gelmedi'}[s];
+  $('nAr').textContent=n.ar;$('nZ').textContent=n.z;$('nN').textContent=n.ad;$('nM').textContent=n.m;$('nD').textContent=n.d;
+  $('rAr').textContent=n.ar.length>12?'':n.ar;
+  $('rC').textContent=c;
+  beadEls.forEach((b,k)=>b.classList.toggle('on',k<c));
+  const canCount=sel<=TODAY&&c<TARGET;
+  $('ring').disabled=sel>TODAY;
+  $('ring').setAttribute('aria-label',canCount?`${n.z} — say, şu an ${c}`:`${n.z} — ${c} / ${TARGET}`);
+  $('minus').disabled=c===0;$('reset').disabled=c===0;
+  $('prev').disabled=sel===1;$('next').disabled=sel===99;
+  const msg=$('msg');
+  msg.className='msg';
+  if(s==='done'){msg.className='msg ok';msg.textContent='Bu günün zikri tamamlandı. Allah kabul etsin.'}
+  else if(s==='fut')msg.textContent='Bu günün vakti henüz gelmedi; şimdilik okuyabilirsin.';
+  else if(s==='kaza')msg.textContent='Geçmiş bir gün: halkaya dokunarak kazasını yapabilirsin.';
+  else msg.textContent='Halkaya her dokunuş bir zikir sayar.';
+  if(TODAY>99&&sel===99&&s==='done')msg.textContent='99 gün tamam. Ramazan-ı Şerif\'in mübarek olsun.';
+  $('goToday').disabled=TODAY<1||TODAY>99;
+}
+function render(){renderStats();renderGrid();renderDay()}
+
+// saving
+let db=null,ref=null,saveT=null,saving=false,again=false;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function change(){st.t=Date.now();saveLocal();clearTimeout(saveT);saveT=setTimeout(pushRemote,1200)}
+async function pushRemote(){
+  if(!ref)return;
+  if(saving){again=true;return}
+  saving=true;
+  try{await ref.set({s:JSON.parse(JSON.stringify(st.s)),t:st.t});$('sync').textContent='İlerlemen hesabına kaydedildi; başka cihazdan açınca da görünür.'}
+  catch(e){$('sync').textContent='Şu an hesaba kaydedilemedi; bu cihazda saklanıyor.'}
+  saving=false;if(again){again=false;pushRemote()}
+}
+
+// titreşim: Android'de Vibration API, iPhone'da (iOS 18+) gizli anahtarın dokunsal geri bildirimi
+const hapt=document.createElement('label');
+hapt.setAttribute('aria-hidden','true');
+hapt.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
+hapt.innerHTML='<input type="checkbox" switch tabindex="-1">';
+document.body.appendChild(hapt);
+const canVib=typeof navigator.vibrate==='function';
+function buzz(strong){
+  try{if(canVib){navigator.vibrate(strong?[60,80,60,80,120]:20);return}}catch(e){}
+  try{hapt.click();if(strong)setTimeout(()=>hapt.click(),140)}catch(e){}
+}
+function tap(){
+  if(sel>TODAY)return;
+  const c=cnt(sel);if(c>=TARGET)return;
+  cur()[sel]=c+1;
+  buzz(c+1===TARGET)
+  change();
+  if(c+1===TARGET&&allDone()){render();openFin();return}
+  if(c+1===TARGET)render();else{renderDay();renderStats();renderGrid()}
+}
+$('ring').addEventListener('click',tap);
+$('minus').addEventListener('click',()=>{const c=cnt(sel);if(c>0){cur()[sel]=c-1;change();render()}});
+$('reset').addEventListener('click',()=>$('conf').classList.add('open'));
+$('confNo').addEventListener('click',()=>$('conf').classList.remove('open'));
+$('confYes').addEventListener('click',()=>{delete cur()[sel];change();$('conf').classList.remove('open');render()});
+function go(i){sel=Math.max(1,Math.min(99,i));$('conf').classList.remove('open');render()}
+$('prev').addEventListener('click',()=>go(sel-1));
+$('next').addEventListener('click',()=>go(sel+1));
+$('goToday').addEventListener('click',()=>{if(SI!==NOWI)setSeason(NOWI);go(TODAY)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setSeason(+b.dataset.k)});
+$('goKaza').addEventListener('click',()=>{const k=firstKaza();if(k)go(k)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b){go(+b.dataset.i);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(sel-1);if(e.key==='ArrowRight')go(sel+1)});
+// Ramazan karşılaması
+function allDone(){for(let i=1;i<=99;i++)if(cnt(i)<TARGET)return false;return true}
+{let l='';for(let k=0;k<23;k++){const x=20+k*380/22,t=k/22,y=(1-t)*(1-t)*150+2*(1-t)*t*92+t*t*150;l+=`<circle class="lamp" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="3.2" style="animation-delay:${(k%5)*.35}s"/>`}$('lamps').innerHTML=l}
+function openFin(){
+  const before=TODAY<100;
+  $('finTx').textContent=before?`99 gün, 99 isim tamam. Ramazan'a ${Math.max(0,Math.round((SEA.R-today0)/864e5))} gün kaldı. Allah zikirlerini kabul etsin.`:"99 gün, 99 isim tamam. Allah zikirlerini kabul etsin, Ramazan-ı Şerif'in mübarek olsun.";
+  $('fin').classList.add('open');$('finClose').focus();
+}
+$('finClose').addEventListener('click',()=>$('fin').classList.remove('open'));
+$('goFin').addEventListener('click',()=>openFin());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('fin').classList.remove('open')});
+function autoFin(){ // Ramazan'ın ilk günlerinde, dönem tamamsa bir kez kendiliğinden aç
+  if(SI!==NOWI||TODAY<100||TODAY>129||!allDone())return;
+  const k='esma99-fin-'+SEA.h;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  openFin();
+}
+
+// gökyüzü ışıkları
+{let l='';for(let k=0;k<31;k++){const t=k/30,x=-10+t*1020,y=(1-t)*(1-t)*18+2*(1-t)*t*120+t*t*18;l+=`<circle class="lamp" cx="${x.toFixed(1)}" cy="${(y+7).toFixed(1)}" r="3.4" style="animation-delay:${(k%6)*.4}s"/>`}$('skyL').innerHTML=l}
+// yedek kodu
+let bkPending=null;
+const bkMsg=t=>{$('bkMsg').textContent=t};
+$('bkMake').addEventListener('click',()=>{$('bkTx').value='ESMA99-'+btoa(JSON.stringify(st.s));bkMsg('Kod hazır. Kopyalayıp kendine bir yere kaydet.')});
+$('bkCopy').addEventListener('click',async()=>{const v=$('bkTx').value.trim();if(!v){bkMsg('Önce "Kodumu oluştur" de.');return}
+  try{await navigator.clipboard.writeText(v);bkMsg('Kopyalandı.')}catch(e){$('bkTx').select();bkMsg('Kopyalanamadı; kodu seçip elle kopyalayabilirsin.')}});
+$('bkLoad').addEventListener('click',()=>{
+  const v=$('bkTx').value.trim().replace(/\s+/g,'');
+  try{if(!v.startsWith('ESMA99-'))throw 0;const o=JSON.parse(atob(v.slice(7)));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;
+    const clean={};for(const h of Object.keys(o)){if(!/^\d{4}$/.test(h)||typeof o[h]!=='object'||!o[h])continue;clean[h]={};
+      for(const d of Object.keys(o[h])){const n=+d,c=+o[h][d];if(n>=1&&n<=99&&c>0)clean[h][n]=Math.min(TARGET,Math.floor(c))}}
+    bkPending=clean;$('bkConf').classList.add('open');bkMsg('')
+  }catch(e){bkMsg('Bu kod okunamadı. Kodun tamamını yapıştırdığından emin ol.')}
+});
+$('bkNo').addEventListener('click',()=>{bkPending=null;$('bkConf').classList.remove('open')});
+$('bkYes').addEventListener('click',()=>{if(!bkPending)return;st.s=bkPending;bkPending=null;change();$('bkConf').classList.remove('open');render();bkMsg('İlerlemen yüklendi.')});
+
+// tema seçimi
+{const root=document.documentElement,host=root.getAttribute('data-theme'),TK='esma99-tema';
+ const apply=t=>{if(t==='light'||t==='dark')root.setAttribute('data-theme',t);else if(host)root.setAttribute('data-theme',host);else root.removeAttribute('data-theme');
+   document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)))};
+ let t='auto';try{t=localStorage.getItem(TK)||'auto'}catch(e){}
+ apply(t);
+ document.querySelector('.thm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;apply(b.dataset.t);try{localStorage.setItem(TK,b.dataset.t)}catch(e){}});
+}
+render();autoFin();
+
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;ref=db.doc('data/users/'+id+'/esma99');
+    const timer=setTimeout(()=>{$('sync').textContent='Hesaba şu an ulaşılamıyor; ilerlemen bu cihazda saklanıyor.'},10000);
+    const snap=await ref.get();clearTimeout(timer);
+    const r=snap.exists?snap.data():null;
+    const rs=r?(r.s?r.s:(r.c?{'1448':r.c}:null)):null;
+    if(rs&&(r.t|0)>(st.t|0)){st={s:JSON.parse(JSON.stringify(rs)),t:r.t};saveLocal();render()}
+    else if(st.t&&(!r||(r.t|0)<st.t))pushRemote();
+    $('sync').textContent='İlerlemen hesabına kaydediliyor; başka cihazdan açınca da görünür.';
+  }catch(e){$('sync').textContent='İlerlemen bu cihazda saklanıyor.'}
+})();
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+</body>
+</html>
